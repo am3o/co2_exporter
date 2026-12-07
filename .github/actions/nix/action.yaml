@@ -1,0 +1,23 @@
+name: "Nix"
+description: "Run task command inside the nix dev shell"
+
+inputs:
+  command:
+    description: "Task command"
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Install Nix
+      uses: cachix/install-nix-action@v32
+      with:
+        github_access_token: ${{ github.token }}
+    - name: Cache Nix store
+      uses: nix-community/cache-nix-action@v7
+      with:
+        primary-key: nix-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+        restore-prefixes-first-match: nix-${{ runner.os }}-${{ runner.arch }}-
+    - name: Execute Task
+      shell: bash
+      run: nix develop --command task ${{ inputs.command }}

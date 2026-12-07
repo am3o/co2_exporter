@@ -1,46 +1,39 @@
-version: '3'
+version: "3"
 
 silent: true
 tasks:
-  init:
-    cmds:
-      - go work vendor
   build:
     deps:
       - clean
     cmds:
       - go build -ldflags="-s -w" .
   staticcheck:
-    deps:
-      - init
     cmds:
-      - go tool staticcheck ./...
+      - staticcheck ./...
   gosec:
-    deps:
-      - init
     cmds:
-      - go tool gosec ./...
+      - gosec ./...
   lint:
-    deps:
-      - init
     cmds:
-      - go tool golangci-lint run ./...
+      - golangci-lint run ./...
   govuln:
-    deps:
-      - init
     cmds:
-      - go tool govulncheck ./...
+      - govulncheck ./...
   revive:
-    deps:
-      - init
     cmds:
-      - go tool revive --formatter stylish ./...
+      - revive --formatter stylish ./...
   vet:
     cmds:
       - go vet ./...
   test:
     cmds:
       - go test -v -cover -race -shuffle=on ./...
+  release-check:
+    cmds:
+      - goreleaser check
+  release:
+    cmds:
+      - goreleaser release --clean
   clean:
     cmds:
       - rm -f co2_exporter

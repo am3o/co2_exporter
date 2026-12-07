@@ -17,4 +17,6 @@ vendor/
 dist/
 
 co2_exporter
+
 .envrc
+.direnv/
