@@ -15,6 +15,8 @@
         "aarch64-darwin"
         "x86_64-linux"
         "aarch64-linux"
+        "armv7l-linux"
+        "armv6l-linux"
       ];
     in
     {
